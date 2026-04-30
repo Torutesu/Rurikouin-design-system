@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOGUN — Memory that captures. Agents that act.</title>
+<meta name="description" content="The operating system for the AI-native individual. Passive memory capture, agent execution, local-first.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+  /* ===== Theme tokens ===== */
+  [data-theme="dark"] {
+    /* Surface layer */
+    --bg:              #0A0E0C;
+    --bg-secondary:    #141A16;
+    --bg-tertiary:     #1A2420;
+    --bg-elevated:     #141A16;
+
+    /* Borders */
+    --border:          #243028;
+    --border-subtle:   #1A2420;
+    --border-strong:   #2E4A3A;
+
+    /* Text */
+    --text:            #E8E4D6;
+    --text-secondary:  #B8C2BA;
+    --text-muted:      #8A8577;
+    --text-dim:        #4A4A42;
+
+    /* Brand (Rurikoin green) */
+    --accent:          #5E8F4E;
+    --accent-hover:    #7FAE5A;
+    --accent-bright:   #A8C878;
+    --accent-subtle:   #2E4A3A;
+    --accent-ink:      #0A0E0C;     /* text on accent bg */
+
+    /* Japanese serif color */
+    --ja:              #7FAE5A;
+
+    /* Atmospheric glow */
+    --glow-1:          rgba(46,74,58,0.25);
+    --glow-2:          rgba(94,143,78,0.15);
+
+    /* Texture */
+    --dot:             rgba(232,228,214,0.015);
+
+    /* Product window */
+    --window-bg:       #0A0E0C;
+    --window-titlebar: #141A16;
+    --traffic:         #2A3028;
+    --shadow-lg:       0 60px 120px rgba(0,0,0,0.7), 0 20px 40px rgba(0,0,0,0.4);
+    --shadow-rim:      0 0 0 0.5px rgba(168,200,120,0.08);
+
+    /* Nav */
+    --nav-bg:          rgba(10, 14, 12, 0.7);
+
+    /* CTA radial */
+    --cta-radial:      rgba(94,143,78,0.15);
+    --cta-gradient-end:#141A16;
+  }
+
+  [data-theme="light"] {
+    /* Surface layer — 和紙 + 障子越しの光 */
+    --bg:              #F5F1E6;        /* 和紙 base, 障子越し */
+    --bg-secondary:    #EDE8D9;        /* slightly deeper paper */
+    --bg-tertiary:     #E0DAC5;        /* shadow of paper */
+    --bg-elevated:     #FFFFFF;        /* raised cards */
+
+    /* Borders */
+    --border:          #C9C4B2;
+    --border-subtle:   #D9D3BF;
+    --border-strong:   #2E4A3A;
+
+    /* Text */
+    --text:            #0A0E0C;        /* urushi black, strong */
+    --text-secondary:  #2E4A3A;        /* matsu dark green */
+    --text-muted:      #4A5550;
+    --text-dim:        #8A8577;
+
+    /* Brand (Rurikoin green) — darker for WCAG on light bg */
+    --accent:          #2E4A3A;        /* matsu — primary dark green */
+    --accent-hover:    #446B50;        /* fukamidori */
+    --accent-bright:   #5E8F4E;        /* aomomiji */
+    --accent-subtle:   #D4E0CA;        /* pale wakaba tint */
+    --accent-ink:      #F5F1E6;        /* text on dark accent */
+
+    /* Japanese serif */
+    --ja:              #446B50;
+
+    /* Atmospheric glow — sun through shoji */
+    --glow-1:          rgba(212,200,150,0.35);   /* kinmoku warm */
+    --glow-2:          rgba(168,200,120,0.2);    /* shinryoku */
+
+    /* Texture */
+    --dot:             rgba(46,74,58,0.04);
+
+    /* Product window */
+    --window-bg:       #FFFFFF;
+    --window-titlebar: #EDE8D9;
+    --traffic:         #D9D3BF;
+    --shadow-lg:       0 40px 80px rgba(46,74,58,0.15), 0 20px 40px rgba(46,74,58,0.08);
+    --shadow-rim:      0 0 0 0.5px rgba(46,74,58,0.1);
+
+    /* Nav */
+    --nav-bg:          rgba(245, 241, 230, 0.8);
+
+    /* CTA radial */
+    --cta-radial:      rgba(94,143,78,0.12);
+    --cta-gradient-end:#EDE8D9;
+  }
+
+  :root {
+    --font-sans: 'DM Sans', -apple-system, 'Helvetica Neue', sans-serif;
+    --font-mono: 'DM Mono', 'JetBrains Mono', monospace;
+    --font-serif-ja: 'Noto Serif JP', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, var(--glow-1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, var(--glow-2) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Navigation ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--nav-bg);
+    border-bottom: 0.5px solid var(--border-subtle);
+    z-index: 100;
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--text);
+  }
+
+  .brand-mark {
+    width: 24px; height: 24px;
+    border: 1px solid var(--accent-bright);
+    border-radius: 50%;
+    position: relative;
+  }
+  .brand-mark::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 0.5px solid var(--accent-bright);
+    border-radius: 50%;
+  }
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px; height: 4px;
+    background: var(--accent-bright);
+    border-radius: 50%;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Theme toggle */
+  .theme-toggle {
+    background: transparent;
+    border: 0.5px solid var(--border);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent-bright);
+    color: var(--text);
+  }
+  .theme-toggle svg {
+    width: 16px; height: 16px;
+    transition: transform 0.4s ease;
+  }
+  [data-theme="dark"] .sun-icon { display: block; }
+  [data-theme="dark"] .moon-icon { display: none; }
+  [data-theme="light"] .sun-icon { display: none; }
+  [data-theme="light"] .moon-icon { display: block; }
+
+  .nav-cta {
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    color: var(--accent-bright);
+    padding: 8px 16px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 140px 0 120px;
+    position: relative;
+  }
+
+  .hero-reference {
+    position: absolute;
+    top: 140px;
+    right: 32px;
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.4em;
+    writing-mode: vertical-rl;
+    opacity: 0.7;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent-bright);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    font-family: var(--font-mono);
+    padding: 6px 14px;
+    background: var(--accent-subtle);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 100px;
+  }
+  [data-theme="light"] .hero-eyebrow { color: var(--accent); }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--accent-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-bright);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6.5vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    color: var(--text);
+    max-width: 900px;
+  }
+
+  .hero h1 .accent {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  [data-theme="dark"] .hero h1 .accent { color: var(--accent-bright); }
+
+  .hero h1 .ja {
+    display: block;
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    font-size: 0.35em;
+    color: var(--ja);
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 72px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px var(--glow-2);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 0.5px solid var(--border);
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  [data-theme="dark"] .btn-secondary:hover { color: var(--accent-bright); }
+
+  /* Hero visual */
+  .hero-visual {
+    margin-top: 40px;
+    position: relative;
+    perspective: 1400px;
+  }
+
+  .product-window {
+    background: var(--window-bg);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), var(--shadow-rim);
+    transform: rotateX(2deg);
+  }
+
+  .window-titlebar {
+    background: var(--window-titlebar);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 0.5px solid var(--border-subtle);
+  }
+  .traffic {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--traffic);
+  }
+  .window-title {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    font-family: var(--font-mono);
+  }
+
+  .window-body {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: 480px;
+  }
+
+  .side {
+    background: var(--window-bg);
+    padding: 20px 14px;
+    border-right: 0.5px solid var(--border-subtle);
+  }
+
+  .side-section {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding: 0 10px;
+    font-family: var(--font-mono);
+  }
+
+  .side-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .side-item .ico {
+    width: 13px; height: 13px;
+    border: 0.5px solid var(--text-dim);
+    border-radius: 2px;
+  }
+  .side-item.active {
+    background: var(--bg-secondary);
+    color: var(--text);
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+  }
+  .side-item.active .ico {
+    background: var(--accent);
+    border-color: transparent;
+  }
+
+  .main-content {
+    padding: 32px 36px;
+  }
+
+  .content-header { margin-bottom: 32px; }
+
+  .kioku-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  [data-theme="dark"] .kioku-label { color: var(--accent-bright); }
+  .kioku-label .ja {
+    font-family: var(--font-serif-ja);
+    color: var(--ja);
+    letter-spacing: 0.1em;
+  }
+
+  .content-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .content-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+  }
+
+  .search {
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .search .ico {
+    width: 11px; height: 11px;
+    border: 1px solid var(--text-muted);
+    border-radius: 50%;
+  }
+  .keycap {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    padding: 2px 6px;
+    border: 0.5px solid var(--border-subtle);
+    border-radius: 3px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 22px;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 4px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent-bright) 0%, var(--accent) 50%, var(--border-strong) 85%, transparent 100%);
+  }
+  .entry { margin-bottom: 18px; position: relative; }
+  .entry-dot {
+    position: absolute;
+    left: -22px;
+    top: 4px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--window-bg);
+  }
+  .entry-meta {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    margin-bottom: 5px;
+  }
+  .entry-text { font-size: 13px; line-height: 1.5; }
+
+  .e-today .entry-dot {
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 3px var(--window-bg), 0 0 10px var(--glow-2);
+  }
+  .e-today .entry-meta { color: var(--accent-bright); }
+  .e-today .entry-text { color: var(--text); }
+
+  .e-yesterday .entry-dot { background: var(--accent); }
+  .e-yesterday .entry-meta { color: var(--accent); }
+  .e-yesterday .entry-text { color: var(--text-secondary); }
+
+  .e-week .entry-dot { background: var(--border-strong); }
+  .e-week .entry-meta { color: var(--border-strong); }
+  .e-week .entry-text { color: var(--text-muted); }
+
+  /* ===== Sections ===== */
+  section { padding: 120px 0; position: relative; z-index: 1; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  [data-theme="dark"] .section-eyebrow { color: var(--accent-bright); }
+  .section-eyebrow::before {
+    content: '';
+    width: 32px; height: 0.5px;
+    background: currentColor;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--text);
+    max-width: 800px;
+  }
+  .section-title .accent { color: var(--accent); }
+  [data-theme="dark"] .section-title .accent { color: var(--accent-bright); }
+
+  .section-lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 64px;
+    line-height: 1.65;
+  }
+
+  /* ===== Why Now ===== */
+  .why-now {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .why-quote {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.7;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    padding-left: 24px;
+    border-left: 1px solid var(--accent);
+  }
+  .why-quote .year {
+    color: var(--ja);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+  }
+  .why-quote strong {
+    color: var(--accent);
+    font-weight: 400;
+  }
+  [data-theme="dark"] .why-quote strong { color: var(--accent-bright); }
+
+  .why-right p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Layer Grid ===== */
+  .layer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .layer-card {
+    background: var(--bg-elevated);
+    border: 0.5px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.4s;
+  }
+  .layer-card:hover { border-color: var(--accent); }
+
+  .layer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 80px; height: 0.5px;
+    background: var(--accent);
+  }
+
+  .layer-number {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    margin-bottom: 16px;
+  }
+  [data-theme="dark"] .layer-number { color: var(--accent-bright); }
+
+  .layer-title {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .layer-title .ja {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    color: var(--ja);
+    font-size: 20px;
+    margin-left: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .layer-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .layer-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 24px;
+    border-top: 0.5px solid var(--border-subtle);
+  }
+  .layer-spec {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+  .layer-spec strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ===== Principles ===== */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .principle {
+    padding: 32px 0;
+    border-top: 0.5px solid var(--border-subtle);
+  }
+  .principle-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+  }
+  [data-theme="dark"] .principle-num { color: var(--accent-bright); }
+  .principle-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .principle-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--cta-gradient-end) 100%);
+    border-top: 0.5px solid var(--border-subtle);
+    border-bottom: 0.5px solid var(--border-subtle);
+    text-align: center;
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, var(--cta-radial) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-inner { position: relative; z-index: 1; }
+
+  .cta-kanji {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.5em;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  .cta-title {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .cta-title .accent { color: var(--accent); }
+  [data-theme="dark"] .cta-title .accent { color: var(--accent-bright); }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .cta-meta {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    margin-top: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--bg);
+    padding: 48px 0 64px;
+    border-top: 0.5px solid var(--border-subtle);
+    position: relative;
+    z-index: 1;
+    transition: background 0.4s;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+  .footer-right {
+    display: flex;
+    gap: 24px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+  .footer-right a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .footer-right a:hover { color: var(--text); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .why-now, .layer-grid { grid-template-columns: 1fr; gap: 24px; }
+    .principles { grid-template-columns: 1fr; gap: 0; }
+    .window-body { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero-reference { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    section { padding: 80px 0; }
+    .hero { padding: 80px 0 60px; }
+    .main-content { padding: 20px; }
+    .btn-primary, .btn-secondary { padding: 12px 20px; font-size: 13px; }
+    .hero-ctas { flex-direction: column; gap: 10px; }
+    .hero-ctas button { width: 100%; justify-content: center; }
+    .layer-card { padding: 28px 24px; }
+    .cta-section { padding: 80px 0; }
+    .nav-inner { padding: 14px 20px; }
+    .nav-cta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      SHOGUN
+    </div>
+    <div class="nav-links">
+      <a href="#memory">Memory</a>
+      <a href="#execution">Execution</a>
+      <a href="#principles">Principles</a>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <!-- Sun icon (visible in dark mode = "switch to light") -->
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <!-- Moon icon (visible in light mode = "switch to dark") -->
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button class="nav-cta">Get Early Access</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-reference">瑠璃光院</div>
+
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Private Beta · Now Accepting
+    </div>
+
+    <h1>
+      Memory that captures.<br>
+      <span class="accent">Agents that act.</span>
+      <span class="ja">記憶する AI から、行動する AI へ</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      SHOGUN is the operating system for the AI-native individual.
+      Passive memory of your day. Execution that acts on it.
+    </p>
+
+    <div class="hero-ctas">
+      <button class="btn-primary">
+        Get Early Access
+        <span style="font-size: 16px;">→</span>
+      </button>
+      <button class="btn-secondary">Watch the demo</button>
+    </div>
+
+    <div class="hero-visual">
+      <div class="product-window">
+        <div class="window-titlebar">
+          <div class="traffic"></div>
+          <div class="traffic"></div>
+          <div class="traffic"></div>
+          <div class="window-title">SHOGUN</div>
+        </div>
+        <div class="window-body">
+          <aside class="side">
+            <div class="side-section">Layers</div>
+            <div class="side-item"><div class="ico"></div>Agents</div>
+            <div class="side-item"><div class="ico"></div>Cloud</div>
+            <div class="side-item active"><div class="ico"></div>KIOKU</div>
+            <div class="side-item"><div class="ico"></div>MCP Tools</div>
+
+            <div class="side-section" style="margin-top: 28px;">Depth</div>
+            <div style="padding: 0 12px; display: flex; flex-direction: column; gap: 10px; font-family: var(--font-mono);">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--accent-bright);">
+                <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent-bright);"></div>Today
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--accent);">
+                <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent);"></div>Yesterday
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--border-strong);">
+                <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong);"></div>This week
+              </div>
+            </div>
+          </aside>
+
+          <div class="main-content">
+            <div class="content-header">
+              <div class="kioku-label">
+                <span class="ja">記憶</span>
+                <span>·</span>
+                <span>KIOKU</span>
+              </div>
+              <div class="content-title">What you've been thinking about.</div>
+              <div class="content-meta">247 memories · last captured 3 min ago</div>
+            </div>
+
+            <div class="search">
+              <div class="ico"></div>
+              <span>Ask your memories…</span>
+              <span class="keycap">⌘K</span>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-line"></div>
+              <div class="entry e-today">
+                <div class="entry-dot"></div>
+                <div class="entry-meta">14:32 · Figma</div>
+                <div class="entry-text">Explored Rurikoin palette for SHOGUN — urushi black and aomomiji green.</div>
+              </div>
+              <div class="entry e-yesterday">
+                <div class="entry-dot"></div>
+                <div class="entry-meta">Yesterday · 22:14</div>
+                <div class="entry-text">Gold stays primary. Green becomes the color of memory.</div>
+              </div>
+              <div class="entry e-week">
+                <div class="entry-dot"></div>
+                <div class="entry-meta">4 days ago · Slack</div>
+                <div class="entry-text">Fly.io partnership inquiry — waiting on our response.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Now -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Why Now</div>
+    <h2 class="section-title">The fragmentation ends <span class="accent">here.</span></h2>
+    <p class="section-lead">
+      For twenty years, software has asked you to remember things it should have known.
+      That era is over.
+    </p>
+
+    <div class="why-now">
+      <div class="why-quote">
+        <span class="year">2007</span> — iPhone unified phone, camera, browser, and music into one device.<br><br>
+        <span class="year">2026</span> — <strong>SHOGUN</strong> unifies memory, execution, and data sovereignty into one OS.
+      </div>
+      <div class="why-right">
+        <p>
+          The AI layer of your life has been scattered across tabs, notebooks, and chat threads.
+          Each tool remembers a fragment. None of them act.
+        </p>
+        <p>
+          SHOGUN is the convergence point. One memory, many agents, your data.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Layers -->
+<section id="memory">
+  <div class="container">
+    <div class="section-eyebrow">Two Layers</div>
+    <h2 class="section-title">Memory captures. <span class="accent">Agents act.</span></h2>
+    <p class="section-lead">
+      SHOGUN is built on two layers that talk to each other constantly.
+      Memory watches your day. Agents draw from it to work on your behalf.
+    </p>
+
+    <div class="layer-grid">
+      <div class="layer-card">
+        <div class="layer-number">Layer 01</div>
+        <h3 class="layer-title">Memory<span class="ja">記憶</span></h3>
+        <p class="layer-desc">
+          Your work captured as it happens — not as screenshots, not as logs.
+          Structured, searchable, stored locally by default.
+        </p>
+        <div class="layer-specs">
+          <div class="layer-spec"><span>Capture</span><strong>Passive · continuous</strong></div>
+          <div class="layer-spec"><span>Storage</span><strong>Local-first</strong></div>
+          <div class="layer-spec"><span>Search</span><strong>Semantic + keyword</strong></div>
+        </div>
+      </div>
+
+      <div class="layer-card" id="execution">
+        <div class="layer-number">Layer 02</div>
+        <h3 class="layer-title">Execution<span class="ja">執行</span></h3>
+        <p class="layer-desc">
+          Agents that read your memory, take action across your tools,
+          and close the loop between intent and outcome.
+        </p>
+        <div class="layer-specs">
+          <div class="layer-spec"><span>Tools</span><strong>20+ MCP integrations</strong></div>
+          <div class="layer-spec"><span>Model</span><strong>Bring your own key</strong></div>
+          <div class="layer-spec"><span>Sandbox</span><strong>Safe by default</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Principles -->
+<section id="principles">
+  <div class="container">
+    <div class="section-eyebrow">Principles</div>
+    <h2 class="section-title">Your data. <span class="accent">Your keys.</span> Your machine.</h2>
+    <p class="section-lead">
+      Zero-trust is an architecture, not a policy.
+    </p>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <div class="principle-title">Local-first</div>
+        <div class="principle-desc">
+          Your memory lives on your Mac. Cloud is optional, encrypted, and revocable at any moment.
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <div class="principle-title">Bring your own key</div>
+        <div class="principle-desc">
+          Your API keys stay yours. No markup on inference. No vendor lock-in on the model layer.
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <div class="principle-title">Open by design</div>
+        <div class="principle-desc">
+          MCP-native from day one. Your tools, your integrations, your pace of adoption.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-kanji">記憶 と 執行</div>
+    <h2 class="cta-title">The next layer is <span class="accent">here.</span></h2>
+    <p class="cta-sub">
+      Early access is now open. Built for founders, builders, and researchers
+      who already live in AI.
+    </p>
+    <button class="btn-primary" style="padding: 16px 36px; font-size: 15px;">
+      Get Early Access
+      <span style="font-size: 16px;">→</span>
+    </button>
+    <div class="cta-meta">7-day trial · $49/mo annual · macOS</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 Select KK · SHOGUN</div>
+    <div class="footer-right">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+      <a href="#">日本語</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+
+    // Detect system preference on first load, unless user already chose
+    const saved = localStorage.getItem('shogun-theme');
+    if (saved) {
+      root.setAttribute('data-theme', saved);
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      root.setAttribute('data-theme', 'light');
+    }
+
+    toggle.addEventListener('click', function() {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('shogun-theme', next);
+    });
+  })();
+</script>
+
+</body>
+</html>
