@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOGUN Editorial Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+  :root {
+    /* === Background tones === */
+    --bg:              #FAF9F5;
+    --bg-pure:         #FFFFFF;
+    --bg-warm:         #F2EFE6;
+    --bg-tone:         #EAE6D8;
+
+    /* === Text/Ink === */
+    --ink:             #0A0A0A;
+    --ink-soft:        #2A2A2A;
+    --ink-mute:        #6B6B6B;
+    --ink-dim:         #9B968A;
+
+    /* === Rurikoin green === */
+    --matsu:           #2E4A3A;
+    --fukamidori:      #446B50;
+    --aomomiji:        #5E8F4E;
+    --shinryoku:       #A8C878;
+    --matsu-tint:      #E4EBE2;
+
+    /* === Lines === */
+    --rule:            #1A1A1A;
+    --line:            #C9C4B2;
+    --line-soft:       #E0DAC5;
+
+    --font-sans: 'DM Sans', -apple-system, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Fraunces', 'Times New Roman', serif;
+    --font-serif-ja: 'Noto Serif JP', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(46,74,58,0.025) 1px, transparent 0);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Top bar ===== */
+  .top-bar {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 0;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.15em;
+  }
+  .top-bar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ===== Cover ===== */
+  .cover {
+    padding: 80px 0 64px;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .cover-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--matsu);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-eyebrow::before {
+    content: '';
+    width: 32px; height: 0.5px;
+    background: var(--matsu);
+  }
+
+  .cover h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    color: var(--ink);
+    max-width: 1000px;
+  }
+  .cover h1 em {
+    color: var(--matsu);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .cover-sub {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 720px;
+    line-height: 1.6;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+  }
+  .cover-meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ===== Section ===== */
+  section {
+    padding: 80px 0;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .section-num {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--matsu);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .section-title em {
+    color: var(--matsu);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .section-lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 680px;
+    margin-bottom: 56px;
+    line-height: 1.65;
+    font-family: var(--font-serif);
+  }
+
+  /* ===== Color tokens ===== */
+  .color-group {
+    margin-bottom: 56px;
+  }
+
+  .color-group-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .color-group-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .color-group-jp {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    color: var(--ink-mute);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+  .color-group-desc {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .color-token {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .color-token:hover {
+    border-color: var(--matsu);
+    transform: translateY(-2px);
+  }
+
+  .color-swatch {
+    height: 120px;
+    position: relative;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .color-info {
+    padding: 16px 18px;
+  }
+
+  .color-name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+  .color-jp {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    color: var(--ink-mute);
+    font-size: 12px;
+    margin-left: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .color-token-name {
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-family: var(--font-mono);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .color-values {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+  .color-values .label {
+    color: var(--ink-dim);
+    display: inline-block;
+    width: 38px;
+  }
+
+  .color-usage {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--line-soft);
+    font-size: 11px;
+    color: var(--ink-mute);
+    line-height: 1.5;
+  }
+
+  /* ===== Token-table ===== */
+  .token-table {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    overflow: hidden;
+    margin-top: 32px;
+  }
+
+  .token-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px 1fr;
+    border-bottom: 0.5px solid var(--line-soft);
+    font-size: 13px;
+  }
+  .token-row:last-child { border-bottom: none; }
+  .token-row.header {
+    background: var(--bg-warm);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .token-cell {
+    padding: 14px 18px;
+    border-right: 0.5px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .token-cell:last-child { border-right: none; }
+
+  .token-cell .swatch-mini {
+    width: 16px; height: 16px;
+    border: 0.5px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .token-cell code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--matsu);
+    background: var(--matsu-tint);
+    padding: 2px 6px;
+  }
+
+  /* ===== Typography section ===== */
+  .type-spec {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    padding: 40px;
+    margin-bottom: 16px;
+  }
+
+  .type-meta-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 0.5px solid var(--line-soft);
+    margin-bottom: 24px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .type-meta-row strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .type-sample-display {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .type-sample-display em {
+    color: var(--matsu);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .type-sample-h1 {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .type-sample-h2 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .type-sample-h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .type-sample-lead {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .type-sample-body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .type-sample-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .type-sample-jp {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    font-size: 28px;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  /* ===== Spacing scale ===== */
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr 100px;
+    gap: 20px;
+    align-items: center;
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    padding: 20px 28px;
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .spacing-token { color: var(--matsu); font-weight: 500; }
+  .spacing-bar {
+    height: 24px;
+    background: var(--matsu);
+    border-radius: 0;
+  }
+  .spacing-value {
+    color: var(--ink-mute);
+    font-size: 12px;
+    text-align: right;
+  }
+
+  /* ===== Components ===== */
+  .component-block {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    padding: 40px;
+    margin-bottom: 16px;
+  }
+
+  .component-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--line-soft);
+    font-family: var(--font-mono);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .component-demo {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  /* Buttons demo */
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.01em;
+    border-radius: 0;
+  }
+  .btn-primary:hover { background: var(--matsu); }
+
+  .btn-text {
+    background: transparent;
+    color: var(--ink);
+    border: none;
+    padding: 14px 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 0.5px solid var(--ink);
+    border-radius: 0;
+    font-family: var(--font-sans);
+  }
+  .btn-text:hover { color: var(--matsu); border-color: var(--matsu); }
+
+  .btn-cta-dark {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 12px 22px;
+    font-size: 13px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Cards demo */
+  .card-demo {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    padding: 28px;
+    max-width: 320px;
+    position: relative;
+  }
+  .card-demo::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 28px;
+    width: 32px; height: 3px;
+    background: var(--matsu);
+  }
+  .card-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+  }
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .card-meta {
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Pull quote demo */
+  .pull-quote-demo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    padding-left: 28px;
+    border-left: 2px solid var(--matsu);
+    max-width: 520px;
+  }
+  .pull-quote-demo .year {
+    color: var(--matsu);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    margin-right: 12px;
+  }
+
+  /* Code block ===== */
+  .code-block {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 28px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 24px 0;
+    border-left: 3px solid var(--matsu);
+  }
+  .code-block .comment { color: var(--ink-dim); }
+  .code-block .token { color: var(--shinryoku); }
+  .code-block .string { color: var(--shinryoku); }
+
+  /* === Specs grid === */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .spec-item {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    padding: 24px 28px;
+  }
+  .spec-item h4 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .spec-item ul {
+    list-style: none;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .spec-item li::before {
+    content: '·';
+    color: var(--matsu);
+    margin-right: 10px;
+    font-weight: 700;
+  }
+
+  /* === Rules section === */
+  .rule-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .rule-card {
+    background: var(--bg-pure);
+    border: 0.5px solid var(--line);
+    padding: 28px;
+    position: relative;
+  }
+  .rule-card.do { border-left: 3px solid var(--matsu); }
+  .rule-card.dont { border-left: 3px solid #B85B3E; }
+
+  .rule-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .rule-card.do .rule-tag { color: var(--matsu); }
+  .rule-card.dont .rule-tag { color: #B85B3E; }
+
+  .rule-card h4 {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .rule-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* === Footer === */
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 64px 0;
+    text-align: center;
+    margin-top: 0;
+  }
+  footer .container { max-width: 800px; }
+  footer h3 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  footer h3 em {
+    color: var(--shinryoku);
+    font-style: italic;
+    font-weight: 500;
+  }
+  footer p {
+    color: rgba(250,249,245,0.7);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .footer-mark {
+    font-family: var(--font-serif-ja);
+    font-weight: 300;
+    color: var(--shinryoku);
+    letter-spacing: 0.5em;
+    font-size: 12px;
+    margin-top: 32px;
+    opacity: 0.6;
+  }
+
+  /* === Responsive === */
+  @media (max-width: 900px) {
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .token-row { grid-template-columns: 1fr 1fr; }
+    .token-cell:nth-child(odd) { border-right: 0.5px solid var(--line-soft); }
+    .specs-grid, .rule-list { grid-template-columns: 1fr; }
+    .type-sample-display { font-size: 44px; }
+    .type-sample-h1 { font-size: 36px; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    section { padding: 56px 0; }
+    .color-grid { grid-template-columns: 1fr; }
+    .token-row { grid-template-columns: 1fr; }
+    .token-cell { border-right: none; border-bottom: 0.5px solid var(--line-soft); }
+    .spacing-grid { grid-template-columns: 60px 1fr 80px; }
+    .type-spec, .component-block { padding: 24px; }
+    .type-sample-display { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div>SELECT KK · TOKYO</div>
+    <div>SHOGUN DESIGN SYSTEM · v1.0</div>
+  </div>
+</div>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-eyebrow">Design System · Editorial Light Edition</div>
+    <h1>
+      The marriage of <em>Sequoia editorial</em><br>
+      and <em>Rurikoin atmosphere.</em>
+    </h1>
+    <p class="cover-sub">
+      A complete design system for SHOGUN's editorial light theme —
+      built for VC pitches, articles, partner-facing material, and the company's intellectual face.
+    </p>
+    <div class="cover-meta">
+      <div><strong>Version</strong> 1.0</div>
+      <div><strong>Updated</strong> 2026.04</div>
+      <div><strong>Owner</strong> Select KK</div>
+      <div><strong>License</strong> Internal</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== 01 COLOR ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">01</div>
+    <h2 class="section-title">Color <em>tokens.</em></h2>
+    <p class="section-lead">
+      4 layered groups: paper backgrounds, ink text, Rurikoin accents, structural lines.
+      All colors function in both digital and print.
+    </p>
+
+    <!-- === BG === -->
+    <div class="color-group">
+      <div class="color-group-header">
+        <div class="color-group-title">Background</div>
+        <div class="color-group-jp">和紙</div>
+        <div class="color-group-desc">Paper tones · 4 levels</div>
+      </div>
+      <div class="color-grid">
+        <div class="color-token">
+          <div class="color-swatch" style="background: #FAF9F5;"></div>
+          <div class="color-info">
+            <div class="color-name">Paper <span class="color-jp">和紙</span></div>
+            <div class="color-token-name">--bg</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #FAF9F5</div>
+              <div><span class="label">RGB</span> 250 249 245</div>
+            </div>
+            <div class="color-usage">Page background. Default canvas.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #FFFFFF; border-bottom: 0.5px solid #E0DAC5;"></div>
+          <div class="color-info">
+            <div class="color-name">Pure <span class="color-jp">純白</span></div>
+            <div class="color-token-name">--bg-pure</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #FFFFFF</div>
+              <div><span class="label">RGB</span> 255 255 255</div>
+            </div>
+            <div class="color-usage">Cards, elevated surfaces.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #F2EFE6;"></div>
+          <div class="color-info">
+            <div class="color-name">Warm <span class="color-jp">生成</span></div>
+            <div class="color-token-name">--bg-warm</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #F2EFE6</div>
+              <div><span class="label">RGB</span> 242 239 230</div>
+            </div>
+            <div class="color-usage">Section break, alternate band.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #EAE6D8;"></div>
+          <div class="color-info">
+            <div class="color-name">Tone <span class="color-jp">陰</span></div>
+            <div class="color-token-name">--bg-tone</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #EAE6D8</div>
+              <div><span class="label">RGB</span> 234 230 216</div>
+            </div>
+            <div class="color-usage">Disabled state, footnote zone.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- === Ink === -->
+    <div class="color-group">
+      <div class="color-group-header">
+        <div class="color-group-title">Ink</div>
+        <div class="color-group-jp">墨</div>
+        <div class="color-group-desc">Text · 4 levels</div>
+      </div>
+      <div class="color-grid">
+        <div class="color-token">
+          <div class="color-swatch" style="background: #0A0A0A;"></div>
+          <div class="color-info">
+            <div class="color-name">Ink <span class="color-jp">墨</span></div>
+            <div class="color-token-name">--ink</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #0A0A0A</div>
+              <div><span class="label">RGB</span> 10 10 10</div>
+            </div>
+            <div class="color-usage">Headlines, primary text, dark CTA.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #2A2A2A;"></div>
+          <div class="color-info">
+            <div class="color-name">Soft <span class="color-jp">淡墨</span></div>
+            <div class="color-token-name">--ink-soft</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #2A2A2A</div>
+              <div><span class="label">RGB</span> 42 42 42</div>
+            </div>
+            <div class="color-usage">Body text, secondary headers.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #6B6B6B;"></div>
+          <div class="color-info">
+            <div class="color-name">Mute <span class="color-jp">薄墨</span></div>
+            <div class="color-token-name">--ink-mute</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #6B6B6B</div>
+              <div><span class="label">RGB</span> 107 107 107</div>
+            </div>
+            <div class="color-usage">Meta, labels, captions.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #9B968A;"></div>
+          <div class="color-info">
+            <div class="color-name">Dim <span class="color-jp">霞</span></div>
+            <div class="color-token-name">--ink-dim</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #9B968A</div>
+              <div><span class="label">RGB</span> 155 150 138</div>
+            </div>
+            <div class="color-usage">Disabled, subtle hint, copyright.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- === Rurikoin Green === -->
+    <div class="color-group">
+      <div class="color-group-header">
+        <div class="color-group-title">Rurikoin Green</div>
+        <div class="color-group-jp">瑠璃光院 緑</div>
+        <div class="color-group-desc">Accent · 5 tones</div>
+      </div>
+      <div class="color-grid">
+        <div class="color-token">
+          <div class="color-swatch" style="background: #2E4A3A;"></div>
+          <div class="color-info">
+            <div class="color-name">Matsu <span class="color-jp">松</span></div>
+            <div class="color-token-name">--matsu</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #2E4A3A</div>
+              <div><span class="label">RGB</span> 46 74 58</div>
+            </div>
+            <div class="color-usage">★ Primary accent. Hover state for ink CTA.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #446B50;"></div>
+          <div class="color-info">
+            <div class="color-name">Fukamidori <span class="color-jp">深緑</span></div>
+            <div class="color-token-name">--fukamidori</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #446B50</div>
+              <div><span class="label">RGB</span> 68 107 80</div>
+            </div>
+            <div class="color-usage">Active state, focus ring.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #5E8F4E;"></div>
+          <div class="color-info">
+            <div class="color-name">Aomomiji <span class="color-jp">青もみじ</span></div>
+            <div class="color-token-name">--aomomiji</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #5E8F4E</div>
+              <div><span class="label">RGB</span> 94 143 78</div>
+            </div>
+            <div class="color-usage">Secondary accent, on dark backgrounds.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #A8C878;"></div>
+          <div class="color-info">
+            <div class="color-name">Shinryoku <span class="color-jp">新緑</span></div>
+            <div class="color-token-name">--shinryoku</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #A8C878</div>
+              <div><span class="label">RGB</span> 168 200 120</div>
+            </div>
+            <div class="color-usage">Glow, dot indicator, highlight on dark.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #E4EBE2;"></div>
+          <div class="color-info">
+            <div class="color-name">Tint <span class="color-jp">薄緑</span></div>
+            <div class="color-token-name">--matsu-tint</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #E4EBE2</div>
+              <div><span class="label">RGB</span> 228 235 226</div>
+            </div>
+            <div class="color-usage">Highlight bg, selection, soft tag.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- === Lines === -->
+    <div class="color-group">
+      <div class="color-group-header">
+        <div class="color-group-title">Rules &amp; Lines</div>
+        <div class="color-group-jp">罫線</div>
+        <div class="color-group-desc">Structural · 3 weights</div>
+      </div>
+      <div class="color-grid">
+        <div class="color-token">
+          <div class="color-swatch" style="background: #FAF9F5; border-bottom: 0; position: relative;">
+            <div style="position: absolute; left: 20px; right: 20px; top: 50%; height: 1px; background: #1A1A1A;"></div>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Rule <span class="color-jp">主罫</span></div>
+            <div class="color-token-name">--rule</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #1A1A1A</div>
+              <div><span class="label">USE</span> 1px solid</div>
+            </div>
+            <div class="color-usage">Hero bottom rule, principle separator.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #FAF9F5; border-bottom: 0; position: relative;">
+            <div style="position: absolute; left: 20px; right: 20px; top: 50%; height: 0.5px; background: #C9C4B2;"></div>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Line <span class="color-jp">細罫</span></div>
+            <div class="color-token-name">--line</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #C9C4B2</div>
+              <div><span class="label">USE</span> 0.5px solid</div>
+            </div>
+            <div class="color-usage">Card borders, section dividers.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #FAF9F5; border-bottom: 0; position: relative;">
+            <div style="position: absolute; left: 20px; right: 20px; top: 50%; height: 0.5px; background: #E0DAC5;"></div>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Soft <span class="color-jp">淡罫</span></div>
+            <div class="color-token-name">--line-soft</div>
+            <div class="color-values">
+              <div><span class="label">HEX</span> #E0DAC5</div>
+              <div><span class="label">USE</span> 0.5px solid</div>
+            </div>
+            <div class="color-usage">List item separator, internal divider.</div>
+          </div>
+        </div>
+        <div class="color-token">
+          <div class="color-swatch" style="background: #FAF9F5;"></div>
+          <div class="color-info">
+            <div class="color-name">— <span class="color-jp">無罫</span></div>
+            <div class="color-token-name">none</div>
+            <div class="color-values">
+              <div><span class="label">USE</span> rely on space</div>
+            </div>
+            <div class="color-usage">Default. Trust the silence.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 02 SEMANTIC TOKENS ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">02</div>
+    <h2 class="section-title">Semantic <em>tokens.</em></h2>
+    <p class="section-lead">
+      Each role maps to one or two raw colors. UI components reference semantic tokens, never raw values.
+    </p>
+
+    <div class="token-table">
+      <div class="token-row header">
+        <div class="token-cell">Semantic Token</div>
+        <div class="token-cell">Maps to</div>
+        <div class="token-cell">Semantic Token</div>
+        <div class="token-cell">Maps to</div>
+      </div>
+      <div class="token-row">
+        <div class="token-cell"><div class="swatch-mini" style="background: #FAF9F5;"></div><code>color-bg-page</code></div>
+        <div class="token-cell">--bg (#FAF9F5)</div>
+        <div class="token-cell"><div class="swatch-mini" style="background: #0A0A0A;"></div><code>color-text-primary</code></div>
+        <div class="token-cell">--ink (#0A0A0A)</div>
+      </div>
+      <div class="token-row">
+        <div class="token-cell"><div class="swatch-mini" style="background: #FFFFFF; border:0.5px solid #E0DAC5;"></div><code>color-bg-card</code></div>
+        <div class="token-cell">--bg-pure (#FFFFFF)</div>
+        <div class="token-cell"><div class="swatch-mini" style="background: #2A2A2A;"></div><code>color-text-secondary</code></div>
+        <div class="token-cell">--ink-soft (#2A2A2A)</div>
+      </div>
+      <div class="token-row">
+        <div class="token-cell"><div class="swatch-mini" style="background: #F2EFE6;"></div><code>color-bg-section</code></div>
+        <div class="token-cell">--bg-warm (#F2EFE6)</div>
+        <div class="token-cell"><div class="swatch-mini" style="background: #6B6B6B;"></div><code>color-text-muted</code></div>
+        <div class="token-cell">--ink-mute (#6B6B6B)</div>
+      </div>
+      <div class="token-row">
+        <div class="token-cell"><div class="swatch-mini" style="background: #2E4A3A;"></div><code>color-accent</code></div>
+        <div class="token-cell">--matsu (#2E4A3A)</div>
+        <div class="token-cell"><div class="swatch-mini" style="background: #C9C4B2;"></div><code>color-border</code></div>
+        <div class="token-cell">--line (#C9C4B2)</div>
+      </div>
+      <div class="token-row">
+        <div class="token-cell"><div class="swatch-mini" style="background: #446B50;"></div><code>color-accent-hover</code></div>
+        <div class="token-cell">--fukamidori (#446B50)</div>
+        <div class="token-cell"><div class="swatch-mini" style="background: #1A1A1A;"></div><code>color-rule</code></div>
+        <div class="token-cell">--rule (#1A1A1A)</div>
+      </div>
+      <div class="token-row">
+        <div class="token-cell"><div class="swatch-mini" style="background: #E4EBE2;"></div><code>color-accent-bg</code></div>
+        <div class="token-cell">--matsu-tint (#E4EBE2)</div>
+        <div class="token-cell"><div class="swatch-mini" style="background: #A8C878;"></div><code>color-glow</code></div>
+        <div class="token-cell">--shinryoku (#A8C878)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 03 TYPOGRAPHY ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Typography <em>scale.</em></h2>
+    <p class="section-lead">
+      Three families, three roles. Serif for voice, sans for utility, mono for instruments.
+      Japanese characters use a dedicated serif with lighter weight to balance visual mass.
+    </p>
+
+    <!-- Display -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Display · H0</strong></div>
+        <div>Fraunces / 64–72px / 400 / -0.025em / 1.05 leading</div>
+        <div><strong>Use</strong> Cover · Hero only</div>
+      </div>
+      <div class="type-sample-display">
+        Memory <em>that captures.</em>
+      </div>
+    </div>
+
+    <!-- H1 -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Heading · H1</strong></div>
+        <div>Fraunces / 48px / 400 / -0.02em / 1.15 leading</div>
+        <div><strong>Use</strong> Section title</div>
+      </div>
+      <div class="type-sample-h1">The fragmentation <em style="color: var(--matsu); font-style: italic; font-weight: 500;">ends here.</em></div>
+    </div>
+
+    <!-- H2 -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Heading · H2</strong></div>
+        <div>Fraunces / 32px / 500 / -0.015em / 1.2 leading</div>
+        <div><strong>Use</strong> Card title, sub-section</div>
+      </div>
+      <div class="type-sample-h2">Layer 02 — <em style="color: var(--matsu); font-style: italic;">Execution.</em></div>
+    </div>
+
+    <!-- H3 -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Heading · H3</strong></div>
+        <div>Fraunces / 22px / 500 / -0.01em / 1.3 leading</div>
+        <div><strong>Use</strong> Spotlight, list title</div>
+      </div>
+      <div class="type-sample-h3">What you've been thinking about.</div>
+    </div>
+
+    <!-- Lead -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Lead · Serif</strong></div>
+        <div>Fraunces / 19px / 400 / 1.6 leading</div>
+        <div><strong>Use</strong> Section subtitle, hero subtitle</div>
+      </div>
+      <div class="type-sample-lead">
+        For twenty years, software has asked you to remember things it should have known.
+        That era is over.
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Body · Sans</strong></div>
+        <div>DM Sans / 16px / 400 / 1.7 leading</div>
+        <div><strong>Use</strong> Paragraphs, descriptions</div>
+      </div>
+      <div class="type-sample-body">
+        The convergence point has arrived. Every productivity tool in the past two decades
+        treated memory as the user's burden — write it down, file it, find it again.
+        That era ended the moment AI became continuous.
+      </div>
+    </div>
+
+    <!-- Meta -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Meta · Mono</strong></div>
+        <div>DM Mono / 11–12px / 400 / 0.05–0.3em tracking / UPPERCASE</div>
+        <div><strong>Use</strong> Labels, eyebrows, dates</div>
+      </div>
+      <div class="type-sample-meta">SPOTLIGHT · MEMORY LAYER · 14:32 · FIGMA</div>
+    </div>
+
+    <!-- Japanese -->
+    <div class="type-spec">
+      <div class="type-meta-row">
+        <div><strong>Japanese · Serif</strong></div>
+        <div>Noto Serif JP / 300 weight / 0.05–0.1em tracking</div>
+        <div><strong>Use</strong> 漢字 placement, accent only</div>
+      </div>
+      <div class="type-sample-jp">
+        記憶 と 執行<br>
+        記憶する AI から、行動する AI へ
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 04 SPACING ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">04</div>
+    <h2 class="section-title">Spacing <em>scale.</em></h2>
+    <p class="section-lead">
+      8-base scale. Use multiples of 8 for everything: padding, gaps, margins.
+      Section padding is generous; component padding is compact.
+    </p>
+
+    <div class="spacing-grid">
+      <div class="spacing-token">--xs</div>
+      <div><div class="spacing-bar" style="width: 8px;"></div></div>
+      <div class="spacing-value">8px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--sm</div>
+      <div><div class="spacing-bar" style="width: 16px;"></div></div>
+      <div class="spacing-value">16px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--md</div>
+      <div><div class="spacing-bar" style="width: 24px;"></div></div>
+      <div class="spacing-value">24px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--lg</div>
+      <div><div class="spacing-bar" style="width: 32px;"></div></div>
+      <div class="spacing-value">32px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--xl</div>
+      <div><div class="spacing-bar" style="width: 48px;"></div></div>
+      <div class="spacing-value">48px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--2xl</div>
+      <div><div class="spacing-bar" style="width: 64px;"></div></div>
+      <div class="spacing-value">64px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--3xl</div>
+      <div><div class="spacing-bar" style="width: 100px;"></div></div>
+      <div class="spacing-value">100px</div>
+    </div>
+    <div class="spacing-grid">
+      <div class="spacing-token">--4xl</div>
+      <div><div class="spacing-bar" style="width: 120px;"></div></div>
+      <div class="spacing-value">120px</div>
+    </div>
+
+    <div class="specs-grid" style="margin-top: 32px;">
+      <div class="spec-item">
+        <h4>Section padding</h4>
+        <ul>
+          <li>Desktop: 100px top/bottom</li>
+          <li>Tablet: 80px top/bottom</li>
+          <li>Mobile: 64px top/bottom</li>
+        </ul>
+      </div>
+      <div class="spec-item">
+        <h4>Container width</h4>
+        <ul>
+          <li>Max: 1200px (LP) / 1240px (docs)</li>
+          <li>Side padding: 32px desktop · 20px mobile</li>
+          <li>Reading width: 720px max for body</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 05 COMPONENTS ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">05</div>
+    <h2 class="section-title">Component <em>library.</em></h2>
+    <p class="section-lead">
+      Every component is built from semantic tokens. No raw color values in component CSS.
+    </p>
+
+    <!-- Buttons -->
+    <div class="component-block">
+      <div class="component-label">
+        <span>BUTTON / PRIMARY</span>
+        <span>Black ink, hover → matsu green</span>
+      </div>
+      <div class="component-demo">
+        <button class="btn-primary">Get Early Access <span>→</span></button>
+        <button class="btn-text">Read the thesis</button>
+      </div>
+      <div class="code-block">
+<span class="comment">/* Primary CTA — never rounded, always sharp */</span>
+.btn-primary {
+  background: <span class="token">var(--ink)</span>;          <span class="comment">/* #0A0A0A */</span>
+  color: <span class="token">var(--bg)</span>;                <span class="comment">/* #FAF9F5 */</span>
+  padding: 14px 28px;
+  border-radius: 0;
+  font: 500 14px/1 <span class="string">'DM Sans'</span>;
+  letter-spacing: 0.01em;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: <span class="token">var(--matsu)</span>; }
+      </div>
+    </div>
+
+    <!-- Spotlight Card -->
+    <div class="component-block">
+      <div class="component-label">
+        <span>CARD / SPOTLIGHT</span>
+        <span>White card, matsu top-rule, no shadow</span>
+      </div>
+      <div class="component-demo">
+        <div class="card-demo">
+          <div class="card-eyebrow">Spotlight · Memory Layer</div>
+          <div class="card-title">What you've been thinking about.</div>
+          <div class="card-meta">247 memories · last captured 3 min ago</div>
+        </div>
+      </div>
+      <div class="code-block">
+.card {
+  background: <span class="token">var(--bg-pure)</span>;
+  border: 0.5px solid <span class="token">var(--line)</span>;
+  padding: 28px;
+  position: relative;
+  border-radius: 0;
+}
+.card::before {                       <span class="comment">/* the matsu printer's mark */</span>
+  content: <span class="string">''</span>;
+  position: absolute;
+  top: 0; left: 28px;
+  width: 32px; height: 3px;
+  background: <span class="token">var(--matsu)</span>;
+}
+      </div>
+    </div>
+
+    <!-- Pull quote -->
+    <div class="component-block">
+      <div class="component-label">
+        <span>EDITORIAL / PULL QUOTE</span>
+        <span>Serif voice with matsu rule, year as mono</span>
+      </div>
+      <div class="component-demo">
+        <div class="pull-quote-demo">
+          <span class="year">2026</span>SHOGUN unifies memory, execution, and data sovereignty into one OS.
+        </div>
+      </div>
+      <div class="code-block">
+.pull-quote {
+  font: 400 22px/1.5 <span class="string">'Fraunces'</span>;
+  letter-spacing: -0.01em;
+  padding-left: 28px;
+  border-left: 2px solid <span class="token">var(--matsu)</span>;
+}
+.pull-quote .year {
+  font: 500 16px <span class="string">'DM Mono'</span>;
+  color: <span class="token">var(--matsu)</span>;
+  letter-spacing: 0.1em;
+  margin-right: 12px;
+}
+      </div>
+    </div>
+
+    <!-- Eyebrow -->
+    <div class="component-block">
+      <div class="component-label">
+        <span>LABEL / SECTION EYEBROW</span>
+        <span>Small mono, uppercase, with leading rule</span>
+      </div>
+      <div class="component-demo">
+        <div style="font-size: 11px; letter-spacing: 0.3em; color: var(--matsu); text-transform: uppercase; font-family: var(--font-mono); display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 0.5px; background: var(--matsu);"></span>
+          Section · Architecture
+        </div>
+      </div>
+      <div class="code-block">
+.section-eyebrow {
+  font: 500 11px <span class="string">'DM Mono'</span>;
+  color: <span class="token">var(--matsu)</span>;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+.section-eyebrow::before {
+  content: <span class="string">''</span>;
+  width: 32px; height: 0.5px;
+  background: <span class="token">var(--matsu)</span>;
+  display: inline-block;
+  margin-right: 12px;
+}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 06 RULES ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Do &amp; <em>Don't.</em></h2>
+    <p class="section-lead">
+      Hard rules for protecting the editorial DNA. Violate at your peril.
+    </p>
+
+    <div class="rule-list">
+      <div class="rule-card do">
+        <div class="rule-tag">DO</div>
+        <h4>Use matsu green sparingly.</h4>
+        <p>Green appears on accent text, hover states, top-rules of cards, and section eyebrows. Total green coverage on any screen should be under 5%.</p>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-tag">DON'T</div>
+        <h4>Don't fill backgrounds with green.</h4>
+        <p>Editorial breathes on paper. Filling sections with --matsu-tint or other green backgrounds breaks the newsroom feel.</p>
+      </div>
+
+      <div class="rule-card do">
+        <div class="rule-tag">DO</div>
+        <h4>Keep CTAs square.</h4>
+        <p>border-radius: 0 across all buttons. The sharpness is the editorial signature — soft buttons read as SaaS, not as publication.</p>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-tag">DON'T</div>
+        <h4>Don't add shadows.</h4>
+        <p>Cards use 0.5px borders. Drop shadows belong to the dark Rurikoin theme, not editorial. Trust the line, not the depth.</p>
+      </div>
+
+      <div class="rule-card do">
+        <div class="rule-tag">DO</div>
+        <h4>Mix Fraunces with DM Sans.</h4>
+        <p>Serif for headlines and serif voice (lead, pull-quote). Sans for body, UI, captions. Mix is intentional — one for emotion, one for clarity.</p>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-tag">DON'T</div>
+        <h4>Don't set body text in serif.</h4>
+        <p>Long-form body in Fraunces fatigues at scale. Reserve serif for serif lead (≤4 lines) and headlines. Reading paragraphs go in DM Sans.</p>
+      </div>
+
+      <div class="rule-card do">
+        <div class="rule-tag">DO</div>
+        <h4>Place 漢字 sparingly, with intention.</h4>
+        <p>「記憶」「執行」「瑠璃光院」are signature accents. Use Noto Serif JP Light, kept smaller than Latin headlines, with generous tracking.</p>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-tag">DON'T</div>
+        <h4>Don't use bold Japanese kanji.</h4>
+        <p>Bold kanji (Noto Sans JP 700) breaks the editorial whisper. Stick to serif Light/Regular for kanji on light backgrounds.</p>
+      </div>
+
+      <div class="rule-card do">
+        <div class="rule-tag">DO</div>
+        <h4>Use italic + matsu for emphasis.</h4>
+        <p>The signature combination: serif italic + matsu color for keyword highlighting. e.g. "ends <em>here.</em>"</p>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-tag">DON'T</div>
+        <h4>Don't underline links inline.</h4>
+        <p>Editorial doesn't underline. Use border-bottom: 0.5px solid currentColor for hyperlinks; never text-decoration: underline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 07 CSS VARIABLES (handoff) ============== -->
+<section>
+  <div class="container">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Engineering <em>handoff.</em></h2>
+    <p class="section-lead">
+      Drop this CSS variable block into your <code style="font-family: var(--font-mono); background: var(--matsu-tint); color: var(--matsu); padding: 2px 6px;">tokens.css</code> at the project root.
+      Every component should consume these tokens, never raw values.
+    </p>
+
+    <div class="code-block">
+<span class="comment">/* tokens.css — SHOGUN Editorial Light v1.0 */</span>
+:root {
+  <span class="comment">/* === Background — paper === */</span>
+  --bg:              <span class="string">#FAF9F5</span>;   <span class="comment">/* page · 和紙 */</span>
+  --bg-pure:         <span class="string">#FFFFFF</span>;   <span class="comment">/* card · 純白 */</span>
+  --bg-warm:         <span class="string">#F2EFE6</span>;   <span class="comment">/* section · 生成 */</span>
+  --bg-tone:         <span class="string">#EAE6D8</span>;   <span class="comment">/* footnote · 陰 */</span>
+
+  <span class="comment">/* === Ink — text === */</span>
+  --ink:             <span class="string">#0A0A0A</span>;   <span class="comment">/* primary · 墨 */</span>
+  --ink-soft:        <span class="string">#2A2A2A</span>;   <span class="comment">/* secondary · 淡墨 */</span>
+  --ink-mute:        <span class="string">#6B6B6B</span>;   <span class="comment">/* meta · 薄墨 */</span>
+  --ink-dim:         <span class="string">#9B968A</span>;   <span class="comment">/* dim · 霞 */</span>
+
+  <span class="comment">/* === Rurikoin Green === */</span>
+  --matsu:           <span class="string">#2E4A3A</span>;   <span class="comment">/* primary accent ★ */</span>
+  --fukamidori:      <span class="string">#446B50</span>;   <span class="comment">/* accent active */</span>
+  --aomomiji:        <span class="string">#5E8F4E</span>;   <span class="comment">/* secondary */</span>
+  --shinryoku:       <span class="string">#A8C878</span>;   <span class="comment">/* glow */</span>
+  --matsu-tint:      <span class="string">#E4EBE2</span>;   <span class="comment">/* selection bg */</span>
+
+  <span class="comment">/* === Lines === */</span>
+  --rule:            <span class="string">#1A1A1A</span>;   <span class="comment">/* main rule */</span>
+  --line:            <span class="string">#C9C4B2</span>;   <span class="comment">/* card border */</span>
+  --line-soft:       <span class="string">#E0DAC5</span>;   <span class="comment">/* internal divider */</span>
+
+  <span class="comment">/* === Typography === */</span>
+  --font-sans:       <span class="string">'DM Sans'</span>, -apple-system, sans-serif;
+  --font-serif:      <span class="string">'Fraunces'</span>, <span class="string">'Times New Roman'</span>, serif;
+  --font-serif-ja:   <span class="string">'Noto Serif JP'</span>, serif;
+  --font-mono:       <span class="string">'DM Mono'</span>, <span class="string">'JetBrains Mono'</span>, monospace;
+
+  <span class="comment">/* === Spacing (8-base) === */</span>
+  --xs:  8px;    --sm:  16px;   --md:  24px;   --lg:  32px;
+  --xl:  48px;   --2xl: 64px;   --3xl: 100px;  --4xl: 120px;
+
+  <span class="comment">/* === Semantic mappings === */</span>
+  --color-bg-page:        var(--bg);
+  --color-bg-card:        var(--bg-pure);
+  --color-bg-section:     var(--bg-warm);
+  --color-text-primary:   var(--ink);
+  --color-text-secondary: var(--ink-soft);
+  --color-text-muted:     var(--ink-mute);
+  --color-accent:         var(--matsu);
+  --color-accent-hover:   var(--fukamidori);
+  --color-accent-bg:      var(--matsu-tint);
+  --color-border:         var(--line);
+  --color-rule:           var(--rule);
+  --color-glow:           var(--shinryoku);
+}
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <h3>Shipped by <em>Select KK</em></h3>
+    <p>SHOGUN Editorial Design System v1.0 · April 2026 · Tokyo</p>
+    <div class="footer-mark">瑠璃光院</div>
+  </div>
+</footer>
+
+</body>
+</html>
